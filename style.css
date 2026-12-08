@@ -1701,6 +1701,153 @@ br.pickup-narrow-break {
   margin-bottom: 0;
 }
 
+/* Service 01 — リペア・セットアップ料金一覧 */
+.repair-heading {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-white);
+  text-align: center;
+  margin: 2.5rem 0 1.75rem;
+}
+
+.repair-heading::after {
+  content: '';
+  display: block;
+  width: 2rem;
+  height: 1px;
+  background: var(--color-accent);
+  margin: 0.9rem auto 0;
+}
+
+/* 1文ずつの段落なので、02〜06の段落より間を詰める */
+.repair-body p {
+  margin-bottom: 1.4rem;
+}
+
+.repair-rule {
+  max-width: 640px;
+  margin: 3.5rem auto;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.repair-group {
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+.repair-group + .repair-group {
+  margin-top: 3rem;
+}
+
+.repair-group-sub {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: var(--color-accent);
+  text-align: center;
+}
+
+.repair-group-title {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-white);
+  text-align: center;
+  margin: 0.3rem 0 1.25rem;
+}
+
+.repair-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.repair-table thead th {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--color-text-muted);
+  text-align: left;
+  padding: 0 0.25rem 0.6rem;
+  border-bottom: 1px solid var(--color-border-2);
+}
+
+.repair-table thead th:last-child {
+  text-align: right;
+}
+
+.repair-table tbody tr {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.repair-table tbody th {
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--color-text);
+  text-align: left;
+  padding: 0.85rem 0.25rem;
+}
+
+.repair-table tbody td {
+  text-align: right;
+  white-space: nowrap;
+  vertical-align: middle;
+  padding: 0.85rem 0.25rem 0.85rem 1rem;
+}
+
+.repair-price-amount {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--color-accent);
+}
+
+.repair-price-yen {
+  margin-left: 0.15rem;
+  font-size: 0.8rem;
+  color: var(--color-text);
+}
+
+.repair-price-ask {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--color-accent);
+}
+
+/* ※の後ろで折り返した行は※の幅だけ下げて、頭をそろえる */
+.repair-notes {
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+.repair-notes p {
+  font-size: 0.8rem;
+  line-height: 1.9;
+  color: var(--color-text-muted);
+  padding-left: 1em;
+  text-indent: -1em;
+}
+
+.repair-notes p + p {
+  margin-top: 0.5rem;
+}
+
+/* 320px級だと料金表の施工名の欄が細く、「（ナット・ネック・サドル）」が1行に入りきらない */
+@media (max-width: 359px) {
+  .repair-table tbody th {
+    font-size: 0.85rem;
+  }
+
+  .repair-table tbody td {
+    padding-left: 0.5rem;
+  }
+}
+
 /* 古物商許可番号の表示欄 */
 .license-box {
   margin-top: 1.75rem;
