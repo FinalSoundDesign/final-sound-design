@@ -152,7 +152,9 @@ button {
 
 /* Sections */
 .section {
-  padding-block: 6rem;
+  padding-block: 3.75rem;
+  /* 章の余白を詰めたぶん、ナビで飛んだときの止まる位置は前のまま */
+  scroll-margin-top: 2.25rem;
 }
 
 .section-header {
@@ -827,7 +829,7 @@ button {
 .service-block {
   max-width: 860px;
   margin-inline: auto;
-  margin-bottom: 3rem;
+  margin-bottom: 1.875rem;
 }
 
 .service-block-header {
@@ -1423,7 +1425,7 @@ button {
 .site-footer {
   background: var(--color-bg);
   border-top: 1px solid var(--color-border);
-  padding-block: 3rem;
+  padding-block: 1.875rem 3rem;
 }
 
 .footer-inner {
@@ -2439,7 +2441,8 @@ br.pickup-narrow-break {
   }
 
   .section {
-    padding-block: 8rem;
+    padding-block: 5rem;
+    scroll-margin-top: 3rem;
   }
 
   .hero-brand-name {
