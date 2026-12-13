@@ -1924,8 +1924,9 @@ br.pickup-narrow-break {
   color: var(--color-accent);
 }
 
-/* ※の後ろで折り返した行は※の幅だけ下げて、頭をそろえる */
+/* かたまりは中身の幅にして中央に置き、行の中は左ぞろえ。※の後ろで折り返した行は※の幅だけ下げて頭をそろえる */
 .repair-notes {
+  width: fit-content;
   max-width: 640px;
   margin-inline: auto;
 }
