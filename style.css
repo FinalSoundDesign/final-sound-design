@@ -1022,6 +1022,9 @@ button {
     grid-template-columns: repeat(3, auto);
     justify-items: center;
     position: relative;
+    /* 帯をタブの並びの幅にして、下の2本の線が左右にはみ出さないように */
+    width: max-content;
+    max-width: 100%;
   }
 
   /* 罫線が一番下にしか無いと、1段目を選んだときの金の下線が段の間に浮く。
@@ -1813,6 +1816,23 @@ br.pickup-narrow-break {
   margin-left: 0.15rem;
   font-size: 0.8rem;
   color: var(--color-text);
+}
+
+.repair-price-tax,
+.studio-price-tax {
+  margin-left: 0.1rem;
+  font-size: 0.68rem;
+  color: var(--color-text-muted);
+}
+
+/* 幅の狭いスマホでは横に並べると施工名が語の途中で割れるので、金額の下に回す */
+@media (max-width: 409px) {
+  .repair-price-tax,
+  .studio-price-tax {
+    display: block;
+    margin: 0.3rem 0 0;
+    line-height: 1;
+  }
 }
 
 .repair-price-ask {
