@@ -1684,6 +1684,89 @@ br.pickup-narrow-break {
   margin-top: 1.5rem;
 }
 
+.about-message--intro {
+  margin-bottom: 2.6rem;
+}
+
+/* 事業を知りたい人と考え方を知りたい人は別なので、考え方は読みたい人だけ開ける */
+.about-philosophy {
+  margin-bottom: 3.5rem;
+  text-align: center;
+}
+
+.about-philosophy-label {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  color: var(--color-text-faint);
+  margin-bottom: 0.9rem;
+}
+
+.about-philosophy-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.95rem 1.6rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--color-text);
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.about-philosophy-toggle:hover {
+  color: var(--color-white);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.about-philosophy-toggle:focus-visible {
+  outline: 1px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.about-philosophy-chev {
+  width: 7px;
+  height: 7px;
+  margin-top: -4px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.3s ease, margin 0.3s ease;
+}
+
+.about-philosophy-toggle[aria-expanded="true"] .about-philosophy-chev {
+  margin-top: 4px;
+  transform: rotate(-135deg);
+}
+
+.about-philosophy-fold > .about-message {
+  margin: 2.6rem auto 0;
+}
+
+/* JSが動いたときだけたたむ。動かなければ全文がそのまま読める */
+.js .about-philosophy-fold {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+}
+
+.js .about-philosophy-fold.is-open {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .about-philosophy-fold,
+  .about-philosophy-chev {
+    transition: none;
+  }
+}
+
 .about-features {
   margin-top: 2rem;
 }

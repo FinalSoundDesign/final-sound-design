@@ -1,6 +1,14 @@
 'use strict';
 
+// たたむ所はこのクラスがあるときだけ閉じる（JSが読めなかったら全文を出したまま）
+document.documentElement.classList.add('js');
+
 document.addEventListener('DOMContentLoaded', () => {
+  try {
+    initAboutPhilosophy();
+  } catch (err) {
+    document.documentElement.classList.remove('js');
+  }
   try {
     initHeader();
     initMobileNav();
@@ -403,4 +411,36 @@ function initReservationForm() {
 function initCopyrightYear() {
   const el = document.getElementById('copyright-year');
   if (el) el.textContent = String(new Date().getFullYear());
+}
+
+function initAboutPhilosophy() {
+  const btn = document.querySelector('.about-philosophy-toggle');
+  const fold = btn && document.getElementById(btn.getAttribute('aria-controls'));
+  if (!fold) return;
+  const inner = fold.firstElementChild;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  inner.setAttribute('aria-hidden', 'true');
+
+  const setOpen = (open) => {
+    btn.setAttribute('aria-expanded', String(open));
+    inner.setAttribute('aria-hidden', String(!open));
+    if (still) {
+      fold.style.maxHeight = open ? 'none' : '0px';
+    } else {
+      // 今の高さから動かす。開ききったら none に戻して、幅が変わっても切れないように
+      fold.style.maxHeight = fold.scrollHeight + 'px';
+      if (!open) {
+        fold.offsetHeight;
+        fold.style.maxHeight = '0px';
+      }
+    }
+    fold.classList.toggle('is-open', open);
+  };
+
+  fold.addEventListener('transitionend', (e) => {
+    if (e.target === fold && e.propertyName === 'max-height' && fold.classList.contains('is-open')) {
+      fold.style.maxHeight = 'none';
+    }
+  });
+  btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
 }
