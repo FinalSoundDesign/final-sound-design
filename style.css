@@ -2029,6 +2029,28 @@ br.pickup-narrow-break {
   margin-top: 0.25rem;
 }
 
+/* 終わったイベント。名前の直上に細枠の「開催終了」を独立した行で置き、名前と副題は沈めた色に。
+   沈めても地とのコントラストは4.5以上を残す（白46%で約4.7、灰色寄りの金で約5.2） */
+.event-schedule-status {
+  display: block;
+  width: fit-content;
+  margin-bottom: 0.6rem;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.event-schedule--past .event-schedule-name {
+  color: rgba(255, 255, 255, 0.46);
+}
+
+.event-schedule--past .event-schedule-title {
+  color: #8f8470;
+}
+
 /* スタジオレンタル（03）。料金表・2つのスタジオの設備・ご予約と連絡先 */
 .studio-price,
 .studio-rooms,
@@ -2287,7 +2309,11 @@ br.pickup-narrow-break {
   margin-bottom: 1.75rem;
 }
 
+/* 一覧は中身の幅にして中央に置く。罫線だけ列いっぱいだと、短い連絡先が左に寄って見える */
 .studio-contact-list {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
   border-top: 1px solid var(--color-border-2);
 }
 
