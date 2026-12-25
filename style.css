@@ -955,7 +955,7 @@ button {
   }
 }
 
-/* Service — 事業タブ（01〜06を同じ場所で切り替える） */
+/* Service — 事業タブ（各事業を同じ場所で切り替える） */
 .service-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -1014,35 +1014,17 @@ button {
   outline-offset: -2px;
 }
 
-/* 6つになってPCでも1行に入らなくなった。成り行きで折り返すと5つ＋1つになって
-   最後の1個だけ浮くので、タブレット以上は3つずつ2段にそろえる */
+/* タブレット以上は3つ＋2つの2段にし、どちらの段も中央に置く。
+   幅は3つは入って4つ目が入らない広さ。線はタブごとに引き、段ごとに並んだタブの幅だけにする */
 @media (min-width: 768px) {
   .service-tabs {
-    display: grid;
-    grid-template-columns: repeat(3, auto);
-    justify-items: center;
-    position: relative;
-    /* 帯をタブの並びの幅にして、下の2本の線が左右にはみ出さないように */
-    width: max-content;
-    max-width: 100%;
+    max-width: min(38rem, 100%);
+    border-bottom: 0;
   }
 
-  /* 罫線が一番下にしか無いと、1段目を選んだときの金の下線が段の間に浮く。
-     1段目の下にも同じ線を引く（grid-rowだけ指定して横幅は帯いっぱい） */
-  .service-tabs::before {
-    content: '';
-    position: absolute;
-    grid-row: 1 / 2;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 1px;
-    background-color: var(--color-border-2);
-  }
-
-  /* 線より後ろに描かれると金の下線が隠れるので、タブ側を上に */
   .service-tab {
-    position: relative;
+    margin-bottom: 0;
+    border-bottom-color: var(--color-border-2);
   }
 }
 
